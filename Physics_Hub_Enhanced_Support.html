@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Формулы по физике, 7–11 класс</title>
+<style>
+:root{--bg:#ededed;--fg:#0a0a0a;--mut:rgba(0,0,0,.55);--glass:rgba(255,255,255,.5);--bd:rgba(255,255,255,.75);--sh:rgba(0,0,0,.12);--hi:rgba(255,255,255,.9);--b1:#fff;--b2:#8c8c8c;--b3:#c4c4c4;--hl:rgba(0,0,0,.07);--act:#0a0a0a;--actfg:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#050505;--fg:#f5f5f5;--mut:rgba(255,255,255,.58);--glass:rgba(255,255,255,.07);--bd:rgba(255,255,255,.16);--sh:rgba(0,0,0,.6);--hi:rgba(255,255,255,.22);--b1:#777;--b2:#3a3a3a;--b3:#aaa;--hl:rgba(255,255,255,.09);--act:#f5f5f5;--actfg:#0a0a0a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#050505;--fg:#f5f5f5;--mut:rgba(255,255,255,.58);--glass:rgba(255,255,255,.07);--bd:rgba(255,255,255,.16);--sh:rgba(0,0,0,.6);--hi:rgba(255,255,255,.22);--b1:#777;--b2:#3a3a3a;--b3:#aaa;--hl:rgba(255,255,255,.09);--act:#f5f5f5;--actfg:#0a0a0a;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--fg);font:16px/1.5 -apple-system,"SF Pro Display","Inter","Segoe UI",system-ui,Roboto,sans-serif;-webkit-font-smoothing:antialiased;transition:background .4s,color .4s}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.blob{position:fixed;border-radius:50%;filter:blur(80px);opacity:var(--bo,.85);z-index:-1;pointer-events:none}
+.blob:nth-child(1){width:46vmax;height:46vmax;left:-12vmax;top:-10vmax;background:var(--b1)}
+.blob:nth-child(2){width:38vmax;height:38vmax;right:-10vmax;top:30vh;background:var(--b2)}
+.blob:nth-child(3){width:34vmax;height:34vmax;left:20vw;bottom:-14vmax;background:var(--b3)}
+.glass{background:linear-gradient(rgba(255,255,255,var(--gx,0)),rgba(255,255,255,var(--gx,0))),var(--glass);-webkit-backdrop-filter:blur(var(--bl,28px)) saturate(180%);backdrop-filter:blur(var(--bl,28px)) saturate(180%);border:1px solid var(--bd);box-shadow:0 10px 36px var(--sh),inset 0 1px 0 var(--hi);border-radius:var(--r,26px)}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px 56px}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:40px 4px 20px}
+h1{margin:0;font-size:clamp(30px,6vw,52px);line-height:1.05;font-weight:700;letter-spacing:-.03em}
+header p{margin:8px 0 0;color:var(--mut);max-width:44ch}
+#th{flex:none;width:46px;height:46px;border-radius:50%;font-size:20px;color:var(--fg);cursor:pointer;display:grid;place-items:center;padding:0}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;margin:0 0 20px;padding:12px;display:grid;gap:10px}
+.row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.row::-webkit-scrollbar{display:none}
+.chip{flex:none;border:0;background:transparent;color:var(--fg);font:inherit;font-size:14px;padding:7px 14px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+.chip:hover{background:var(--hl)}
+.chip[aria-pressed="true"]{background:var(--act);color:var(--actfg)}
+.chip:focus-visible,#th:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+input{width:100%;font:inherit;font-size:15px;color:var(--fg);background:var(--hl);border:0;border-radius:14px;padding:10px 14px}
+input::placeholder{color:var(--mut)}
+h2{margin:32px 6px 12px;font-size:26px;letter-spacing:-.02em}
+.card{padding:8px 20px 12px;margin:0 0 14px;transition:transform .18s ease,box-shadow .18s ease}
+.card h3{margin:16px 0 6px;font-size:15px;font-weight:600;color:var(--mut)}
+.f{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;padding:11px 0;border-top:1px solid var(--hl)}
+.f:first-of-type{border-top:0}
+.n{font-size:15px}
+.n small{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:var(--hl);color:var(--mut);font-size:12px}
+.m{font:italic 19px/1.3 "Cambria Math","STIX Two Math","Times New Roman",serif;text-align:right}
+.empty{padding:40px 20px;text-align:center;color:var(--mut)}
+@media (max-width:620px){.f{grid-template-columns:1fr}.m{text-align:left}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+[hidden]{display:none!important}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.view{animation:in .45s cubic-bezier(.2,.8,.2,1)}
+.tabs{display:flex;gap:4px;padding:5px;width:max-content;max-width:100%;margin:0 auto 16px;overflow-x:auto;border-radius:999px}
+.tabs .chip{padding:9px 20px;font-size:15px}
+.fw{flex-wrap:wrap;overflow:visible}
+.big{font:italic 28px/1.3 "Cambria Math","STIX Two Math","Times New Roman",serif;margin:14px 0 4px}
+.fld{display:grid;grid-template-columns:1fr 140px;gap:10px;align-items:center;margin:8px 0}
+.fld small{color:var(--mut)}
+.res{margin:16px 0 6px;padding:14px 16px;border-radius:18px;background:var(--hl);transition:background .3s}
+.res b{font-size:22px}
+.st{margin:4px 0}
+.d{color:var(--mut);margin:12px 0 4px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:13px 16px;border:1px solid var(--bd);border-radius:16px;background:var(--hl);color:var(--fg);font:inherit;cursor:pointer;transition:transform .2s,background .3s,opacity .3s}
+.opt:hover:not(:disabled){transform:scale(1.01)}
+.opt.ok{background:var(--act);color:var(--actfg)}
+.opt.no{opacity:.4;text-decoration:line-through}
+.go{margin-top:10px;padding:11px 24px;border:0;border-radius:999px;background:var(--act);color:var(--actfg);font:inherit;cursor:pointer;transition:transform .2s}
+.go:hover{transform:scale(1.04)}
+.opt:focus-visible,.go:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+body{font-size:calc(16px*var(--z,1))}.n{font-size:calc(15px*var(--z,1))}.m{font-size:calc(19px*var(--z,1))}
+:root.calm *,:root.calm *::before{animation:none!important;transition:none!important}
+.hb{display:flex;gap:10px}
+#sb{flex:none;width:46px;height:46px;border-radius:50%;font-size:20px;color:var(--fg);cursor:pointer;display:grid;place-items:center;padding:0}
+#sb:focus-visible,.sw:focus-visible,a.go:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+#ov{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.pn{width:min(520px,100%);max-height:calc(100% - 24px);overflow:auto;padding:10px 22px 24px;animation:in .25s ease-out;border-radius:28px}
+.ph{display:flex;align-items:center;justify-content:space-between}
+.pn h3{margin:20px 0 4px;font-size:15px;font-weight:600;color:var(--mut)}
+.sr{display:grid;gap:6px;margin:12px 0}
+.sr.tg{grid-template-columns:1fr auto;align-items:center}
+.sr span b{color:var(--mut);font-weight:400;margin-left:6px}
+input[type=range]{padding:0;background:none;accent-color:var(--fg);height:24px}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--fg)}
+.sws{display:flex;gap:12px;flex-wrap:wrap;margin:12px 2px}
+.sw{width:30px;height:30px;border-radius:50%;border:1px solid var(--bd);cursor:pointer;padding:0}
+.sw[aria-pressed="true"]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--fg)}
+a.go{display:inline-block;text-decoration:none;margin:10px 8px 0 0}
+.go.gh{background:var(--hl);color:var(--fg)}
+.ft{text-align:center;color:var(--mut);font-size:14px;margin-top:28px}
+.ft a{color:var(--fg)}
+select{width:100%;font:inherit;font-size:15px;color:var(--fg);background:var(--hl);border:0;border-radius:14px;padding:10px 12px}
+select:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.ib .chip{background:var(--hl)}
+body{font-family:var(--ff,-apple-system,"SF Pro Display","Inter","Segoe UI",system-ui,Roboto,sans-serif)}
+.pq{font-size:calc(18px*var(--z,1));line-height:1.45;margin:6px 0 14px}
+.pa{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+input[type=color]{width:44px;height:30px;padding:0;border-radius:10px;cursor:pointer}
+.st2{background:none;border:0;color:var(--fg);font-size:18px;cursor:pointer;padding:0 8px 0 0;vertical-align:-1px}
+[data-bg="none"] .blob,[data-bg="grid"] .blob{display:none}
+[data-bg="grid"] body{background-image:radial-gradient(var(--hl) 1.2px,transparent 1.2px);background-size:22px 22px}
+[data-dn="compact"] .f{padding:6px 0}
+[data-dn="compact"] .card{padding-top:2px;padding-bottom:4px}
+[data-dn="compact"] h2{margin-top:20px}
+@media print{.blob,.bar,.tabs,.hb,#ov,.ft,.st2,body::before{display:none!important}.glass{background:none!important;box-shadow:none;border:1px solid #bbb;-webkit-backdrop-filter:none;backdrop-filter:none}body{background:#fff!important;color:#000}.card{break-inside:avoid}}
+
+/* Physics Hub — расширенная персонализация */
+:root{--content-w:980px;--line-h:1.5;--card-style:1;--focus-ring:var(--act)}
+.wrap{max-width:var(--content-w)}
+body{line-height:var(--line-h)}
+.card.glass{border-radius:calc(var(--r,26px)*var(--card-style))}
+button,input,select{touch-action:manipulation}
+button{ -webkit-tap-highlight-color:transparent }
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{
+ outline:2px solid var(--focus-ring);outline-offset:3px
+}
+[data-contrast="high"]{--mut:rgba(0,0,0,.78);--bd:rgba(0,0,0,.35);--hl:rgba(0,0,0,.13)}
+:root[data-theme="dark"][data-contrast="high"]{--mut:rgba(255,255,255,.86);--bd:rgba(255,255,255,.42);--hl:rgba(255,255,255,.16)}
+[data-card="flat"] .glass{box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+[data-card="solid"] .glass{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--glass);box-shadow:0 4px 18px var(--sh)}
+[data-motion="off"] *,[data-motion="off"] *::before,[data-motion="off"] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.settings-group{padding:13px 0;border-top:1px solid var(--hl)}
+.settings-group:first-child{border-top:0}
+.settings-label{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:10px 0 6px;font-size:14px}
+.settings-value{color:var(--mut);font-variant-numeric:tabular-nums}
+.settings-hint{font-size:12px;color:var(--mut);margin:5px 0 8px;line-height:1.45}
+.settings-select{margin:5px 0 12px}
+.settings-reset-row{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:620px){
+ .wrap{padding-left:12px;padding-right:12px}
+ header{padding-top:26px;align-items:center}
+ .pn{padding-left:16px;padding-right:16px}
+ .tabs{width:100%;justify-content:flex-start}
+ .tabs .chip{padding:9px 14px}
+ .fld{grid-template-columns:1fr minmax(110px,140px)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+/* Чистый интерфейс и более удобные интерактивные элементы */
+button,select,input{font-family:inherit}
+.go{min-height:44px;font-weight:600;letter-spacing:-.01em}
+.chip{min-height:38px}
+#q{min-height:46px}
+.card.glass{box-shadow:0 8px 28px var(--sh),inset 0 1px 0 var(--hi)}
+.card.glass:focus-within{border-color:var(--act)}
+.settings-group select{margin:8px 0 2px}
+#ov .pn h3{margin-top:22px}
+#ov .go{margin-right:5px}
+@media(max-width:620px){.pn{padding:8px 16px 20px}.card{padding-left:15px;padding-right:15px}.go{padding:11px 17px}}
+
+/* PHYSICS HUB 3.0 — визуальные темы и интерактивная мини-лаборатория */
+:root{--accent:#6d5dfc;--accent-soft:color-mix(in srgb,var(--accent) 15%,transparent);--stage:rgba(255,255,255,.28)}
+:root[data-skin="aurora"]{--accent:#65d6c5;--bg:#071b2c;--fg:#e9ffff;--mut:rgba(220,250,255,.68);--glass:rgba(18,54,76,.58);--bd:rgba(133,238,230,.22);--sh:rgba(0,0,0,.35);--hi:rgba(255,255,255,.16);--hl:rgba(113,225,222,.1);--act:#65d6c5;--actfg:#05212a;--b1:#176b83;--b2:#5b4ab3;--b3:#157c78;color-scheme:dark}
+:root[data-skin="sunset"]{--accent:#ff765e;--bg:#fff0e7;--fg:#40251f;--mut:#8e6559;--glass:rgba(255,255,255,.58);--bd:rgba(255,255,255,.85);--hl:rgba(174,89,59,.09);--act:#e65d49;--actfg:white;--b1:#ffb28e;--b2:#f7c86d;--b3:#f2a0a9;color-scheme:light}
+:root[data-skin="forest"]{--accent:#75b98a;--bg:#10231b;--fg:#edf8ef;--mut:rgba(220,242,224,.65);--glass:rgba(34,66,48,.58);--bd:rgba(190,235,195,.2);--hl:rgba(154,220,165,.1);--act:#85c99a;--actfg:#10231b;--b1:#397b55;--b2:#9b9b4c;--b3:#286c70;color-scheme:dark}
+:root[data-skin="cyber"]{--accent:#ff4bd8;--bg:#100b20;--fg:#f8edff;--mut:rgba(226,207,255,.66);--glass:rgba(37,20,61,.64);--bd:rgba(255,75,216,.27);--hl:rgba(99,232,255,.1);--act:#ff4bd8;--actfg:#210b2c;--b1:#6b26a6;--b2:#154e8b;--b3:#a5288a;color-scheme:dark}
+:root[data-skin="paper"]{--accent:#a06c37;--bg:#f4ecd9;--fg:#382d20;--mut:#82745f;--glass:rgba(255,251,238,.74);--bd:rgba(155,123,76,.22);--hl:rgba(127,95,52,.1);--act:#8b6538;--actfg:#fff9ed;--b1:#dfc99e;--b2:#c9d1b0;--b3:#e3bba4;color-scheme:light}
+:root[data-skin="mono"]{--accent:#858b99;--bg:#17191e;--fg:#f2f3f5;--mut:#a4a8b1;--glass:rgba(45,48,55,.7);--bd:rgba(255,255,255,.13);--hl:rgba(255,255,255,.08);--act:#e4e6eb;--actfg:#202127;--b1:#4c5360;--b2:#77717b;--b3:#424b55;color-scheme:dark}
+:root[data-skin="ocean"]{--accent:#3f9fff;--bg:#e9f5ff;--fg:#102b46;--mut:#55738f;--glass:rgba(255,255,255,.62);--bd:rgba(255,255,255,.9);--hl:rgba(31,117,185,.09);--act:#167bd1;--actfg:white;--b1:#8ed8ff;--b2:#7b9dff;--b3:#80e0d1;color-scheme:light}
+:root[data-skin="volcano"]{--accent:#ff9b43;--bg:#211713;--fg:#fff1e5;--mut:#c4a99a;--glass:rgba(65,39,29,.68);--bd:rgba(255,181,117,.2);--hl:rgba(255,155,67,.1);--act:#ff9b43;--actfg:#2a170d;--b1:#a43f24;--b2:#d47731;--b3:#743b5a;color-scheme:dark}
+:root[data-bg="aurora"] body{background-image:radial-gradient(ellipse at 15% 10%,rgba(38,210,190,.18),transparent 42%),radial-gradient(ellipse at 85% 30%,rgba(114,85,255,.2),transparent 44%)}
+:root[data-bg="stars"] body{background-image:radial-gradient(white .7px,transparent 1px),radial-gradient(rgba(140,180,255,.7) .8px,transparent 1px);background-size:47px 47px,83px 83px;background-position:0 0,17px 23px}
+:root[data-bg="blueprint"] body{background-image:linear-gradient(rgba(70,150,230,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(70,150,230,.09) 1px,transparent 1px);background-size:28px 28px}
+:root[data-bg="waves"] body{background-image:repeating-radial-gradient(ellipse at 0% 0%,transparent 0 24px,var(--hl) 25px 26px,transparent 27px 48px)}
+:root[data-bg="gradient"] body{background-image:linear-gradient(135deg,var(--accent-soft),transparent 45%),linear-gradient(315deg,var(--hl),transparent 55%)}
+:root[data-bg="none"] body{background-image:none}
+:root[data-bg="grid"] body{background-image:radial-gradient(var(--hl) 1.2px,transparent 1.2px);background-size:22px 22px}
+:root[data-bg="aurora"] .blob,:root[data-bg="stars"] .blob,:root[data-bg="blueprint"] .blob,:root[data-bg="waves"] .blob,:root[data-bg="gradient"] .blob{opacity:.42}
+:root[data-layout="wide"] .wrap{max-width:1220px}:root[data-layout="narrow"] .wrap{max-width:820px}
+:root[data-corners="sharp"] .glass,:root[data-corners="sharp"] .card{border-radius:12px!important}
+:root[data-corners="round"] .glass,:root[data-corners="round"] .card{border-radius:30px!important}
+:root[data-corners="soft"] .glass,:root[data-corners="soft"] .card{border-radius:20px!important}
+.chip[aria-pressed="true"],.go,.opt.ok{background:var(--act);color:var(--actfg)}
+.scene-card{position:relative;overflow:hidden;padding:0;margin:0 0 20px;isolation:isolate}
+.scene-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px 0}
+.scene-head strong{font-size:14px;letter-spacing:.02em}.scene-head span{font-size:12px;color:var(--mut)}
+#physicsScene{display:block;width:100%;height:220px;touch-action:pan-y;cursor:grab}
+#physicsScene:active{cursor:grabbing}
+.scene-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:0 16px 14px}
+.scene-controls select{width:auto;min-width:145px;flex:1}.scene-controls input[type=range]{width:100px}
+.scene-controls button{border:1px solid var(--bd);background:var(--hl);color:var(--fg);border-radius:999px;padding:8px 12px;cursor:pointer}
+.preset-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.preset{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid var(--bd);border-radius:14px;padding:10px;background:var(--hl);color:var(--fg);cursor:pointer;font:inherit;min-height:54px}
+.preset[aria-pressed="true"]{outline:2px solid var(--accent);background:var(--accent-soft)}
+.preset i{width:28px;height:28px;border-radius:9px;display:block;flex:none;background:var(--swatch);box-shadow:inset 0 0 0 1px #ffffff40}
+.preset small{display:block;color:var(--mut);font-size:11px}
+.color-row{display:flex;align-items:center;gap:12px}.color-row input{width:54px;height:42px;padding:3px;flex:none}
+@media(max-width:620px){#physicsScene{height:185px}.scene-head{padding:12px 14px 0}.preset-grid{grid-template-columns:1fr 1fr}.scene-controls{padding:0 12px 12px}}
+
+
+/* Дополнения Physics Hub: история и улучшенная читаемость */
+#calcHistory .f{grid-template-columns:1fr auto;gap:8px}#calcHistory .m{font-size:15px}
+#calcHistory small{display:block;margin:3px 0 0;color:var(--mut);font-size:11px}
+.go:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:620px){#calcHistory .f{grid-template-columns:1fr}#calcHistory .m{text-align:left}}
+</style>
+</head>
+<body>
+<div class="blob"></div><div class="blob"></div><div class="blob"></div>
+<div class="wrap">
+<header>
+<div><h1>Формулы по физике</h1><p>Школьный курс с 7 по 11 класс, разложен по разделам.</p></div>
+<div class="hb"><button id="sb" class="glass" aria-label="Настройки">&#9881;&#xFE0E;</button><button id="th" class="glass" aria-label="Сменить тему">☾</button></div>
+</header>
+<section class="scene-card glass" aria-label="Интерактивная 3D лаборатория">
+ <div class="scene-head"><div><strong>ВИЗУАЛЬНАЯ ЛАБОРАТОРИЯ</strong><br><span>Потяни объект, чтобы вращать сцену</span></div><span>3D · Physics Hub</span></div>
+ <canvas id="physicsScene" aria-label="Интерактивная трёхмерная модель физического объекта"></canvas>
+ <div class="scene-controls"><select id="sceneObject" aria-label="Выбрать 3D объект"><option value="atom">Атом</option><option value="planet">Орбита планеты</option><option value="pendulum">Маятник</option><option value="wave">Волна</option><option value="field">Магнитное поле</option></select><button id="scenePause" type="button">Ⅱ Пауза</button><label style="font-size:12px;color:var(--mut)">Скорость <input id="sceneSpeed" type="range" min="0" max="200" value="75"></label></div>
+</section>
+<nav class="tabs glass" id="tabs" aria-label="Раздел сайта"></nav>
+<div class="bar glass" id="bar">
+<div class="row" id="grades" aria-label="Класс"></div>
+<div class="row" id="cats" aria-label="Раздел"></div>
+<input id="q" type="search" placeholder="Найти формулу или величину" aria-label="Поиск">
+</div>
+<main id="out" class="view"></main>
+<div id="calc" class="view" hidden></div>
+<div id="quiz" class="view" hidden></div>
+<div id="tools" class="view" hidden></div>
+<div id="prob" class="view" hidden></div>
+<p class="ft">Вопросы и идеи: <a href="https://t.me/rentabletrap" target="_blank" rel="noopener">@rentabletrap</a> в Telegram</p>
+</div>
+<div id="ov" hidden><div class="pn glass" role="dialog" aria-modal="true" aria-labelledby="pt">
+<div class="ph"><h2 id="pt" style="margin:18px 0 8px">Настройки</h2><button id="px" class="chip" aria-label="Закрыть">✕</button></div>
+<h3>Полное оформление</h3>
+<div class="settings-group"><div class="settings-label"><b>Готовые стили интерфейса</b><span class="settings-value">9 пресетов</span></div><div class="preset-grid" id="presetGrid"></div><p class="settings-hint">Каждый стиль меняет палитру, фон, акцент и характер карточек.</p></div>
+<div class="settings-group"><div class="settings-label"><b>Фон страницы</b></div><select id="backgroundStyle"><option value="aurora">Северное сияние</option><option value="stars">Звёздное небо</option><option value="blueprint">Чертёжная сетка</option><option value="waves">Волны</option><option value="gradient">Мягкий градиент</option><option value="grid">Точки</option><option value="none">Без фона</option></select></div>
+<div class="settings-group"><div class="settings-label"><b>Цвет акцента</b></div><div class="color-row"><input id="accentColor" type="color" value="#6d5dfc"><span class="settings-hint">Цвет активных кнопок, выделений и элементов управления.</span></div></div>
+<div class="settings-group"><div class="settings-label"><b>Ширина интерфейса</b></div><select id="layoutStyle"><option value="normal">Стандартная</option><option value="wide">Широкая</option><option value="narrow">Узкая</option></select></div>
+<div class="settings-group"><div class="settings-label"><b>Форма карточек</b></div><select id="cornerStyle"><option value="soft">Мягкие</option><option value="round">Сильно скруглённые</option><option value="sharp">Строгие</option></select></div>
+<h3>Базовые настройки</h3>
+<div class="settings-group"><div class="settings-label"><b>Тема оформления</b></div><div class="row fw" id="sth"></div></div>
+<div class="settings-group"><div class="settings-label"><b>Размер текста</b><span class="settings-value" id="fontSizeValue">100%</span></div><input id="fontSize" type="range" min="90" max="120" step="5" value="100"><p class="settings-hint">Увеличьте текст, если формулы и подписи трудно читать.</p></div>
+<div class="settings-group"><div class="settings-label"><b>Плотность карточек</b></div><div class="row fw" id="sdn"></div></div>
+<h3>Учёба</h3>
+<div class="settings-group"><div class="settings-label"><b>Класс при открытии</b></div><select id="defaultGrade" class="settings-select"><option value="0">Все классы</option><option value="7">7 класс</option><option value="8">8 класс</option><option value="9">9 класс</option><option value="10">10 класс</option><option value="11">11 класс</option></select><p class="settings-hint">Выбранный класс сразу применяется к разделу формул.</p></div>
+<div class="settings-group"><div class="settings-label"><b>Твой прогресс</b><span class="settings-value" id="progressSummary">Загрузка…</span></div><div class="settings-reset-row"><button class="go gh" id="exportData">Сохранить данные</button><button class="go gh" id="importData">Загрузить данные</button><input id="dataFile" type="file" accept="application/json,.json" hidden></div><p class="settings-hint">В файл попадут избранные формулы, решённые задачи, история вычислений и настройки. Храни файл как резервную копию.</p></div>
+<div class="settings-reset-row"><button class="go gh" id="clearProgress">Сбросить прогресс задач</button><button class="go gh" id="rs">Сбросить настройки</button></div>
+<h3>Поддержка и обратная связь</h3>
+<div class="settings-group">
+  <p class="settings-hint">Нашёл ошибку, хочешь предложить новую функцию или задать вопрос? Напиши разработчику.</p>
+  <div class="settings-reset-row">
+    <a class="go" href="mailto:marusasifon@gmail.com?subject=Physics%20Hub%20%E2%80%94%20%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D0%B0%D1%8F%20%D1%81%D0%B2%D1%8F%D0%B7%D1%8C">Написать на почту</a>
+    <a class="go gh" href="https://t.me/rentabletrap" target="_blank" rel="noopener noreferrer">Telegram-канал</a>
+  </div>
+  <p class="settings-hint">Почта: marusasifon@gmail.com · Telegram: @rentabletrap</p>
+</div>
+<h3>Печать</h3><button class="go" id="pt2">Распечатать формулы</button>
+<p class="settings-hint">Данные сохраняются только в этом браузере на устройстве. Для переноса используй резервную копию.</p>
+</div></div>
+<script>
+const D=`# Механика
+## Кинематика
+7|Скорость при равномерном движении|v = s / t
+9|Скорость при равноускоренном движении|v = v₀ + at
+9|Перемещение|s = v₀t + at² / 2
+9|Перемещение без времени|s = (v² − v₀²) / 2a
+9|Высота при свободном падении|h = gt² / 2
+9|Центростремительное ускорение|a = v² / R
+9|Линейная скорость при вращении|v = 2πR / T
+9|Период и частота|T = 1 / ν
+10|Уравнение координаты|x = x₀ + v₀t + at² / 2
+## Динамика
+7|Плотность|ρ = m / V
+7|Сила тяжести|F = mg
+7|Сила упругости (закон Гука)|F = kx
+7|Сила трения скольжения|F = μN
+9|Второй закон Ньютона|a = F / m
+9|Третий закон Ньютона|F₁ = −F₂
+9|Закон всемирного тяготения|F = G·m₁m₂ / r²
+9|Первая космическая скорость|v = √(gR)
+9|Импульс тела|p = mv
+9|Закон сохранения импульса|m₁v₁ + m₂v₂ = m₁v₁′ + m₂v₂′
+10|Вес при ускорении вверх|P = m(g + a)
+## Статика и давление
+7|Давление|p = F / S
+7|Давление жидкости|p = ρgh
+7|Сила Архимеда|F = ρgV
+7|Момент силы|M = Fl
+7|Равновесие рычага|F₁l₁ = F₂l₂
+7|Гидравлический пресс|F₁ / S₁ = F₂ / S₂
+10|Условия равновесия|ΣF = 0, ΣM = 0
+## Работа и энергия
+7|Механическая работа|A = Fs
+7|Мощность|N = A / t
+7|КПД|η = Aп / Aз · 100%
+7|Кинетическая энергия|Eк = mv² / 2
+7|Потенциальная энергия|Eп = mgh
+9|Закон сохранения энергии|Eк + Eп = const
+10|Энергия сжатой пружины|Eп = kx² / 2
+## Колебания и волны
+9|Период математического маятника|T = 2π√(l / g)
+9|Период пружинного маятника|T = 2π√(m / k)
+9|Длина волны|λ = vT
+11|Гармонические колебания|x = A cos(ωt + φ₀)
+# Тепло и молекулы
+## Тепловые явления
+8|Нагревание и охлаждение|Q = cmΔt
+8|Сгорание топлива|Q = qm
+8|Плавление и кристаллизация|Q = λm
+8|Парообразование и конденсация|Q = Lm
+8|Тепловой баланс|Q₁ + Q₂ + … = 0
+8|КПД теплового двигателя|η = A / Q₁
+8|Относительная влажность|φ = p / pн · 100%
+## Молекулярно-кинетическая теория
+10|Количество вещества|ν = m / M = N / Nₐ
+10|Основное уравнение МКТ|p = ⅓·m₀nv²
+10|Средняя энергия молекулы|Eк = 3kT / 2
+10|Давление и концентрация|p = nkT
+10|Уравнение Менделеева — Клапейрона|pV = (m / M)RT
+10|Закон Бойля — Мариотта|pV = const
+10|Закон Гей-Люссака|V / T = const
+10|Закон Шарля|p / T = const
+10|Шкала Кельвина|T = t + 273
+## Термодинамика
+10|Внутренняя энергия газа|U = 3νRT / 2
+10|Работа газа|A = pΔV
+10|Первый закон термодинамики|ΔU = Q + A
+10|КПД цикла Карно|η = (T₁ − T₂) / T₁
+# Электричество
+## Постоянный ток
+8|Сила тока|I = q / t
+8|Напряжение|U = A / q
+8|Закон Ома для участка цепи|I = U / R
+8|Сопротивление проводника|R = ρl / S
+8|Последовательное соединение|R = R₁ + R₂
+8|Параллельное соединение|1/R = 1/R₁ + 1/R₂
+8|Работа тока|A = UIt
+8|Мощность тока|P = UI
+8|Закон Джоуля — Ленца|Q = I²Rt
+10|Закон Ома для полной цепи|I = ε / (R + r)
+## Электростатика
+10|Закон Кулона|F = k·q₁q₂ / r²
+10|Напряжённость поля|E = F / q
+10|Поле точечного заряда|E = kq / r²
+10|Потенциал|φ = Eп / q
+10|Напряжение в однородном поле|U = Ed
+10|Электроёмкость|C = q / U
+10|Плоский конденсатор|C = ε₀εS / d
+10|Энергия конденсатора|W = CU² / 2
+## Ток в средах
+10|Закон электролиза Фарадея|m = kIt
+# Магнетизм
+## Магнитное поле и индукция
+9|Сила Ампера|F = BIl sinα
+9|Магнитный поток|Φ = BS cosα
+9|ЭДС индукции|ε = −ΔΦ / Δt
+11|Сила Лоренца|F = qvB sinα
+11|Радиус орбиты частицы|R = mv / qB
+11|ЭДС в движущемся проводнике|ε = Blv sinα
+11|Самоиндукция|ε = −L·ΔI / Δt
+11|Энергия катушки|W = LI² / 2
+## Переменный ток
+11|Формула Томсона|T = 2π√(LC)
+11|Действующее напряжение|U = Uₘ / √2
+11|Трансформатор|U₁ / U₂ = N₁ / N₂
+# Оптика
+## Геометрическая оптика
+8|Закон отражения|α = β
+8|Закон преломления|sinα / sinβ = n
+8|Формула тонкой линзы|1/F = 1/d + 1/f
+8|Оптическая сила линзы|D = 1 / F
+8|Увеличение линзы|Γ = f / d
+11|Показатель преломления|n = c / v
+11|Предельный угол полного отражения|sinα₀ = 1 / n
+## Волновая оптика
+11|Максимум интерференции|Δ = kλ
+11|Дифракционная решётка|d sinφ = kλ
+# Квантовая и ядерная физика
+## Кванты и атом
+11|Энергия кванта|E = hν
+11|Импульс фотона|p = h / λ
+11|Уравнение фотоэффекта|hν = Aвых + Eк
+11|Красная граница фотоэффекта|ν = Aвых / h
+11|Длина волны де Бройля|λ = h / mv
+11|Постулат Бора|hν = Eₖ − Eₙ
+## Атомное ядро
+9|Состав ядра|A = Z + N
+9|Сохранение в ядерных реакциях|ΣZ и ΣA сохраняются
+11|Дефект масс|Δm = Zmₚ + Nmₙ − mя
+11|Энергия связи|E = Δm·c²
+11|Закон радиоактивного распада|N = N₀·2^(−t/T)
+## Теория относительности
+11|Замедление времени|t = t₀ / √(1 − v²/c²)
+11|Сложение скоростей|v = (v₁ + v₂) / (1 + v₁v₂/c²)
+11|Энергия покоя|E₀ = mc²`;
+const C=[];let cc,cs;
+D.split('\n').forEach(l=>{if(l.startsWith('# ')){cc={n:l.slice(2),s:[]};C.push(cc)}else if(l.startsWith('## ')){cs={n:l.slice(3),r:[]};cc.s.push(cs)}else{const p=l.split('|');cs.r.push({g:+p[0],n:p[1],f:p[2]})}});
+let G=0,K=-1,Q='';
+const $=id=>document.getElementById(id);
+function chips(el,items,cur,fn){el.innerHTML='';items.forEach(([t,v])=>{const b=document.createElement('button');b.className='chip';b.textContent=t;b.setAttribute('aria-pressed',String(v===cur));b.onclick=()=>{fn(v);draw()};el.appendChild(b)})}
+function draw(){
+chips($('grades'),[['Все классы',0],...[7,8,9,10,11].map(g=>[g+' класс',g]),['★ Избранное',-1]],G,v=>G=v);
+chips($('cats'),[['Все разделы',-1],...C.map((c,i)=>[c.n,i])],K,v=>K=v);
+let h='';
+C.forEach((c,i)=>{if(K>=0&&!Q&&K!==i)return;let s='';
+c.s.forEach(x=>{const r=x.r.filter(y=>(G<=0||y.g===G)&&(G!==-1||FV()[y.n])&&(!Q||(y.n+' '+y.f).toLowerCase().includes(Q)));
+if(r.length)s+='<section class="card glass"><h3>'+x.n+'</h3>'+r.map(y=>'<div class="f"><div class="n"><button class="st2" data-n="'+y.n+'" aria-label="Избранное">'+(FV()[y.n]?'★':'☆')+'</button>'+y.n+'<small>'+y.g+' кл.</small></div><div class="m">'+y.f+'</div></div>').join('')+'</section>'});
+if(s)h+='<h2>'+c.n+'</h2>'+s});
+$('out').innerHTML=h||'<div class="empty glass">Ничего не найдено. Выберите другой класс или измените запрос.</div>';
+$('out').querySelectorAll('.st2').forEach(b=>b.onclick=()=>{const f=FV(),n=b.dataset.n;if(f[n])delete f[n];else f[n]=1;try{localStorage.setItem('fv',JSON.stringify(f))}catch(e){}if(G===-1)draw();else b.textContent=f[n]?'★':'☆'})}
+$('q').oninput=e=>{Q=e.target.value.trim().toLowerCase();draw();$('q').focus()};
+const R=document.documentElement;
+function setT(t){if(t==='auto')R.removeAttribute('data-theme');else R.setAttribute('data-theme',t);$('th').textContent=(t==='auto'?matchMedia('(prefers-color-scheme:dark)').matches:t==='dark')?'☼':'☾'}
+let T;try{T=localStorage.getItem('th')}catch(e){}
+if(!T)T=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
+setT(T);
+$('th').onclick=()=>{T=T==='dark'?'light':'dark';setT(T);try{localStorage.setItem('th',T)}catch(e){}};
+const CF=[
+{t:'Скорость',n:'v = s / t',v:{v:['v, скорость','м/с'],s:['s, путь','м'],t:['t, время','с']},s:{v:'s/t',s:'v*t',t:'s/v'},d:'Показывает, какой путь тело проходит за единицу времени. Точна для равномерного движения, при неравномерном даёт среднюю скорость. Для перевода: 36 км/ч = 10 м/с.'},
+{t:'Ускорение',n:'v = v₀ + at',v:{v:['v, конечная скорость','м/с'],v0:['v₀, начальная скорость','м/с'],a:['a, ускорение','м/с²'],t:['t, время','с']},s:{v:'v0+a*t',v0:'v-a*t',a:'(v-v0)/t',t:'(v-v0)/a'},d:'Скорость меняется на одинаковую величину каждую секунду. Если тело тормозит, ускорение берите отрицательным.'},
+{t:'Перемещение',n:'s = v₀t + at² / 2',v:{s:['s, перемещение','м'],v0:['v₀, начальная скорость','м/с'],a:['a, ускорение','м/с²'],t:['t, время','с']},s:{s:'v0*t+a*t*t/2',v0:'(s-a*t*t/2)/t',a:'2*(s-v0*t)/(t*t)'},d:'Первое слагаемое — путь без ускорения, второе — добавка от разгона. Формула верна только для постоянного ускорения.'},
+{t:'Второй закон Ньютона',n:'F = ma',v:{F:['F, равнодействующая сила','Н'],m:['m, масса','кг'],a:['a, ускорение','м/с²']},s:{F:'m*a',m:'F/a',a:'F/m'},d:'Ускорение прямо пропорционально равнодействующей силе и обратно пропорционально массе. 1 Н = 1 кг·м/с². Нужна сумма всех сил, а не одна из них.'},
+{t:'Плотность',n:'ρ = m / V',v:{rho:['ρ, плотность','кг/м³'],m:['m, масса','кг'],V:['V, объём','м³']},s:{rho:'m/V',m:'rho*V',V:'m/rho'},d:'Масса вещества в единице объёма. Вода: 1000 кг/м³, и 1 г/см³ = 1000 кг/м³. Тело плавает, если его плотность меньше плотности жидкости.'},
+{t:'Давление',n:'p = F / S',v:{p:['p, давление','Па'],F:['F, сила','Н'],S:['S, площадь','м²']},s:{p:'F/S',F:'p*S',S:'F/p'},d:'Сила, действующая перпендикулярно поверхности, на единицу площади. Меньше площадь опоры — больше давление. 1 Па = 1 Н/м².'},
+{t:'Давление жидкости',n:'p = ρgh',v:{p:['p, давление','Па'],rho:['ρ, плотность жидкости','кг/м³'],h:['h, глубина','м']},s:{p:'rho*9.8*h',rho:'p/(9.8*h)',h:'p/(rho*9.8)'},d:'Зависит от плотности и глубины, но не от формы сосуда. Здесь g = 9,8 м/с², атмосферное давление не учитывается.'},
+{t:'Работа',n:'A = Fs',v:{A:['A, работа','Дж'],F:['F, сила','Н'],s:['s, перемещение','м']},s:{A:'F*s',F:'A/s',s:'A/F'},d:'Сила, умноженная на перемещение вдоль силы. Если сила перпендикулярна движению, работа равна нулю. 1 Дж = 1 Н·м.'},
+{t:'Мощность',n:'N = A / t',v:{N:['N, мощность','Вт'],A:['A, работа','Дж'],t:['t, время','с']},s:{N:'A/t',A:'N*t',t:'A/N'},d:'Скорость совершения работы: 1 Вт — это 1 Дж за 1 с. Чем мощнее механизм, тем быстрее он делает ту же работу.'},
+{t:'Кинетическая энергия',n:'E = mv² / 2',v:{E:['E, энергия','Дж'],m:['m, масса','кг'],v:['v, скорость','м/с']},s:{E:'m*v*v/2',m:'2*E/(v*v)',v:'Math.sqrt(2*E/m)'},d:'Энергия движения. Растёт с квадратом скорости: разгон вдвое быстрее даёт энергию в 4 раза больше.'},
+{t:'Нагревание',n:'Q = cmΔt',v:{Q:['Q, теплота','Дж'],c:['c, удельная теплоёмкость','Дж/(кг·°C)'],m:['m, масса','кг'],dt:['Δt, изменение температуры','°C']},s:{Q:'c*m*dt',c:'Q/(m*dt)',m:'Q/(c*dt)',dt:'Q/(c*m)'},d:'Чем больше масса и удельная теплоёмкость, тем больше теплоты нужно. Для воды c = 4200 Дж/(кг·°C). При остывании Δt отрицательно.'},
+{t:'Закон Ома',n:'I = U / R',v:{I:['I, сила тока','А'],U:['U, напряжение','В'],R:['R, сопротивление','Ом']},s:{I:'U/R',U:'I*R',R:'U/I'},d:'Сила тока прямо пропорциональна напряжению и обратно пропорциональна сопротивлению. Верно для участка цепи без источника.'},
+{t:'Мощность тока',n:'P = UI',v:{P:['P, мощность','Вт'],U:['U, напряжение','В'],I:['I, сила тока','А']},s:{P:'U*I',U:'P/I',I:'P/U'},d:'Энергия, выделяемая током за секунду. Вместе с законом Ома даёт ещё две записи: P = I²R и P = U²/R.'},
+{t:'Газ (Менделеев — Клапейрон)',n:'pV = νRT',v:{p:['p, давление','Па'],V:['V, объём','м³'],nu:['ν, количество вещества','моль'],T:['T, температура','К']},s:{p:'nu*8.31*T/V',V:'nu*8.31*T/p',nu:'p*V/(8.31*T)',T:'p*V/(nu*8.31)'},d:'Связывает параметры идеального газа. Температуру только в кельвинах: T = t + 273. Здесь R = 8,31 Дж/(моль·К).'},
+{t:'Сила Архимеда',n:'Fₐ = ρgV',v:{F:['Fₐ, сила Архимеда','Н'],rho:['ρ, плотность жидкости','кг/м³'],V:['V, объём погружённой части','м³'],g:['g, ускорение свободного падения','м/с²']},s:{F:'rho*g*V',rho:'F/(g*V)',V:'F/(rho*g)',g:'F/(rho*V)'},d:'Выталкивающая сила равна весу вытесненной жидкости или газа. Используйте объём именно погружённой части тела.'},
+{t:'Закон Гука',n:'F = kx',v:{F:['F, сила упругости','Н'],k:['k, жёсткость','Н/м'],x:['x, удлинение','м']},s:{F:'k*x',k:'F/x',x:'F/k'},d:'Сила упругости пропорциональна удлинению пружины. Удлинение подставляйте в метрах, а не в сантиметрах.'},
+{t:'Оптическая сила линзы',n:'D = 1 / F',v:{D:['D, оптическая сила','дптр'],F:['F, фокусное расстояние','м']},s:{D:'1/F',F:'1/D'},d:'Оптическая сила измеряется в диоптриях. Фокусное расстояние обязательно переведите в метры: 20 см = 0,2 м.'},
+{t:'Количество теплоты при плавлении',n:'Q = λm',v:{Q:['Q, количество теплоты','Дж'],lambda:['λ, удельная теплота плавления','Дж/кг'],m:['m, масса','кг']},s:{Q:'lambda*m',lambda:'Q/m',m:'Q/lambda'},d:'Формула описывает энергию фазового перехода при температуре плавления. Во время самого плавления температура вещества не меняется.'}];
+let CI=0;
+const fmt=x=>{const a=Math.abs(x);if(a&&(a<1e-3||a>=1e7)){const[m,e]=x.toExponential(3).split('e');return String(+m).replace('.',',')+'·10'+String(+e).replace(/[-0-9]/g,d=>'⁻⁰¹²³⁴⁵⁶⁷⁸⁹'['-0123456789'.indexOf(d)])}return String(+x.toPrecision(4)).replace('.',',')};
+let calcHistory=[];try{calcHistory=JSON.parse(localStorage.getItem('calcHistory')||'[]')}catch(e){calcHistory=[]}
+function escHTML(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderCalcHistory(){const el=$('calcHistory');if(!el)return;el.innerHTML=calcHistory.length?calcHistory.slice(0,8).map(x=>'<div class="f"><div class="n">'+escHTML(x.title)+'<small>'+escHTML(x.date)+'</small></div><div class="m">'+escHTML(x.result)+'</div></div>').join(''):'Пока вычислений нет.';const b=$('clearCalcHistory');if(b)b.onclick=()=>{calcHistory=[];try{localStorage.removeItem('calcHistory')}catch(e){}renderCalcHistory()}}
+function saveCalcHistory(title,result){const entry={title,result,date:new Date().toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})};const sig=title+'|'+result;if(calcHistory[0]&&calcHistory[0].sig===sig)return;entry.sig=sig;calcHistory.unshift(entry);calcHistory=calcHistory.slice(0,8);try{localStorage.setItem('calcHistory',JSON.stringify(calcHistory))}catch(e){}renderCalcHistory()}
+function calc(){const f=CF[CI];
+$('calc').innerHTML='<div class="card glass"><div class="row fw" id="cl"></div></div><div class="card glass"><div class="big">'+f.n+'</div><p class="d" style="margin-top:0">Заполните все поля, кроме одного. Его мы найдём сами.</p>'+Object.keys(f.v).map(k=>'<div class="fld"><label for="i'+k+'">'+f.v[k][0]+' <small>'+f.v[k][1]+'</small></label><input id="i'+k+'" inputmode="decimal" autocomplete="off"></div>').join('')+'<div class="res" id="res"></div><h3>Как это понимать</h3><p class="d" style="margin-top:0">'+f.d+'</p><h3>История вычислений</h3><div id="calcHistory" class="d">Пока вычислений нет.</div><button class="go gh" id="clearCalcHistory" type="button">Очистить историю</button></div>';
+chips($('cl'),CF.map((x,i)=>[x.t,i]),CI,v=>{CI=v;calc()});
+Object.keys(f.v).forEach(k=>$('i'+k).oninput=solve);renderCalcHistory();solve()}
+function solve(){const f=CF[CI],r=$('res'),v={},e=[],K=Object.keys(f.v);
+for(const k of K){const s=$('i'+k).value.trim().replace(',','.');if(!s){e.push(k);continue}if(isNaN(+s)){r.textContent='Введите число в поле «'+f.v[k][0]+'».';return}v[k]=+s}
+if(e.length!==1){r.textContent='Оставьте пустым только одно поле.';return}
+const t=e[0],ex=f.s[t];
+if(!ex){r.textContent='Эту величину здесь найти нельзя. Оставьте пустым другое поле.';return}
+const val=new Function(...Object.keys(v),'return '+ex)(...Object.values(v));
+if(!isFinite(val)){r.textContent='Решения нет: деление на ноль или корень из отрицательного числа.';return}
+const pr=s=>s.replace(/Math\.sqrt/g,'√').replace(/\*/g,'·'),sy=s=>s.replace(new RegExp('\\b('+K.join('|')+')\\b','g'),m=>f.v[m][0].split(',')[0]),
+sub=ex.replace(new RegExp('\\b('+Object.keys(v).join('|')+')\\b','g'),m=>'('+v[m]+')');
+r.innerHTML='<div class="st">Находим: '+f.v[t][0].split(', ')[1]+'</div><div class="st">Выражаем: '+sy(t)+' = '+pr(sy(ex))+'</div><div class="st">Подставляем: '+sy(t)+' = '+pr(sub)+'</div><div class="st"><b>'+sy(t)+' = '+fmt(val)+' '+f.v[t][1]+'</b></div>';saveCalcHistory(f.t+' · '+f.v[t][0].split(',')[0],fmt(val)+' '+f.v[t][1])}
+const QZ=[
+[7,'Площадь опоры уменьшили вдвое при той же силе. Как изменилось давление?',['Уменьшилось вдвое','Не изменилось','Увеличилось вдвое','Увеличилось в 4 раза'],2,'p = F / S: площадь в знаменателе, поэтому давление выросло вдвое.'],
+[7,'Какой путь пройдёт тело за 5 с при скорости 3 м/с?',['0,6 м','8 м','15 м','1,5 м'],2,'s = vt = 3 · 5 = 15 м.'],
+[8,'Сколько теплоты нужно, чтобы нагреть 2 кг воды на 10 °C? Для воды c = 4200 Дж/(кг·°C).',['8 400 Дж','42 000 Дж','84 000 Дж','840 000 Дж'],2,'Q = cmΔt = 4200 · 2 · 10 = 84 000 Дж.'],
+[8,'Напряжение 12 В, сопротивление 4 Ом. Чему равна сила тока?',['48 А','3 А','8 А','0,33 А'],1,'I = U / R = 12 / 4 = 3 А.'],
+[9,'Тело разгоняется из покоя с ускорением 2 м/с². Какова скорость через 5 с?',['2,5 м/с','7 м/с','10 м/с','25 м/с'],2,'v = at = 2 · 5 = 10 м/с.'],
+[9,'На тело массой 3 кг действует сила 12 Н. Каково ускорение?',['4 м/с²','36 м/с²','0,25 м/с²','9 м/с²'],0,'a = F / m = 12 / 3 = 4 м/с².'],
+[10,'Температура газа постоянна, давление выросло вдвое. Что стало с объёмом?',['Вырос вдвое','Не изменился','Уменьшился вдвое','Уменьшился в 4 раза'],2,'Закон Бойля — Мариотта: pV = const, значит объём уменьшился вдвое.'],
+[10,'Расстояние между зарядами увеличили вдвое. Как изменилась сила Кулона?',['Уменьшилась в 2 раза','Уменьшилась в 4 раза','Выросла в 2 раза','Не изменилась'],1,'F пропорциональна 1 / r², поэтому сила стала в 4 раза меньше.'],
+[11,'Индуктивность контура выросла в 4 раза. Как изменился период T = 2π√(LC)?',['Вырос в 2 раза','Вырос в 4 раза','Уменьшился в 2 раза','Не изменился'],0,'T пропорционален √L, а √4 = 2.'],
+[11,'Что определяет красную границу фотоэффекта?',['Интенсивность света','Работа выхода вещества','Площадь пластины','Время освещения'],1,'Граница ν = Aвых / h зависит только от материала.']];
+let QG=0,QL=[],QI=0,QS=0;
+function quiz(reset){if(reset){QL=QZ.filter(x=>!QG||x[0]===QG);QI=0;QS=0}
+$('quiz').innerHTML='<div class="card glass"><div class="row fw" id="qg"></div></div><div class="card glass" id="qb"></div>';
+chips($('qg'),[['Все классы',0],...[7,8,9,10,11].map(g=>[g+' класс',g])],QG,v=>{QG=v;quiz(true)});
+const b=$('qb');
+if(QI>=QL.length){b.innerHTML='<h3>Результат</h3><div class="big">'+QS+' из '+QL.length+'</div><button class="go" id="again">Пройти заново</button>';$('again').onclick=()=>quiz(true);return}
+const x=QL[QI];
+b.innerHTML='<h3>Вопрос '+(QI+1)+' из '+QL.length+', '+x[0]+' класс</h3><p>'+x[1]+'</p>'+x[2].map((o,i)=>'<button class="opt" data-i="'+i+'">'+o+'</button>').join('')+'<div id="fb"></div>';
+b.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{const i=+o.dataset.i;
+b.querySelectorAll('.opt').forEach((p,j)=>{p.disabled=true;if(j===x[3])p.classList.add('ok');else if(j===i)p.classList.add('no')});
+if(i===x[3])QS++;
+$('fb').innerHTML='<p class="d">'+(i===x[3]?'Верно. ':'Неверно. ')+x[4]+'</p><button class="go" id="nx">'+(QI+1<QL.length?'Дальше':'Результат')+'</button>';
+$('nx').onclick=()=>{QI++;quiz()}})}
+const UC={'Длина':{'м':1,'км':1000,'см':.01,'мм':.001,'мкм':1e-6,'нм':1e-9},'Масса':{'кг':1,'г':.001,'т':1000,'мг':1e-6},'Время':{'с':1,'мин':60,'ч':3600,'сут':86400,'мс':.001},'Скорость':{'м/с':1,'км/ч':1/3.6,'км/с':1000,'см/с':.01},'Давление':{'Па':1,'кПа':1000,'МПа':1e6,'атм':101325,'мм рт. ст.':133.322,'бар':1e5},'Энергия':{'Дж':1,'кДж':1000,'кал':4.184,'ккал':4184,'кВт·ч':3.6e6,'эВ':1.602e-19},'Мощность':{'Вт':1,'кВт':1000,'МВт':1e6,'л. с.':735.5},'Площадь':{'м²':1,'см²':1e-4,'мм²':1e-6,'км²':1e6},'Объём':{'м³':1,'л':.001,'см³':1e-6,'мл':1e-6},'Температура':{'°C':0,'K':0,'°F':0}},
+TC={'°C':[x=>x+273.15,x=>x-273.15],'K':[x=>x,x=>x],'°F':[x=>(x-32)*5/9+273.15,x=>(x-273.15)*9/5+32]},
+TK=[['Ускорение свободного падения','g','9,8 м/с²'],['Гравитационная постоянная','G','6,67·10⁻¹¹ Н·м²/кг²'],['Скорость света','c','3·10⁸ м/с'],['Постоянная Планка','h','6,63·10⁻³⁴ Дж·с'],['Постоянная Больцмана','k','1,38·10⁻²³ Дж/К'],['Универсальная газовая постоянная','R','8,31 Дж/(моль·К)'],['Число Авогадро','Nₐ','6,02·10²³ 1/моль'],['Элементарный заряд','e','1,6·10⁻¹⁹ Кл'],['Коэффициент в законе Кулона','k','9·10⁹ Н·м²/Кл²'],['Электрическая постоянная','ε₀','8,85·10⁻¹² Ф/м'],['Масса электрона','mₑ','9,11·10⁻³¹ кг'],['Масса протона','mₚ','1,67·10⁻²⁷ кг'],['Атомная единица массы','а. е. м.','1,66·10⁻²⁷ кг'],['Нормальное давление','p₀','101 325 Па'],['Абсолютный нуль','T','−273,15 °C'],['Радиус Земли','Rз','6,4·10⁶ м'],['Масса Земли','Mз','6·10²⁴ кг']],
+TT=[['Плотность, кг/м³',[['Вода','1000'],['Лёд','900'],['Подсолнечное масло','930'],['Керосин','800'],['Бензин','710'],['Алюминий','2700'],['Железо','7800'],['Медь','8900'],['Ртуть','13 600'],['Золото','19 300'],['Воздух','1,29']]],['Удельная теплоёмкость, Дж/(кг·°C)',[['Вода','4200'],['Лёд','2100'],['Алюминий','920'],['Железо','460'],['Медь','380'],['Свинец','140']]],['Тепловые константы, Дж/кг',[['Плавление льда','3,3·10⁵'],['Парообразование воды','2,3·10⁶'],['Сгорание бензина','4,6·10⁷'],['Сгорание дров','1·10⁷']]],['Удельное сопротивление, Ом·мм²/м',[['Медь','0,017'],['Алюминий','0,028'],['Железо','0,10'],['Нихром','1,1']]],['Показатель преломления',[['Вода','1,33'],['Стекло','1,5'],['Алмаз','2,42']]],['Приставки СИ',[['гига (Г)','10⁹'],['мега (М)','10⁶'],['кило (к)','10³'],['санти (с)','10⁻²'],['милли (м)','10⁻³'],['микро (мк)','10⁻⁶'],['нано (н)','10⁻⁹']]]];
+let TS=0,UK='Длина';
+function tools(){$('tools').innerHTML='<div class="card glass"><div class="row fw" id="tl"></div></div><div id="tb"></div>';
+chips($('tl'),[['Конвертер',0],['Константы',1],['Таблицы',2],['Вычисления',3],['Симуляция',4]],TS,v=>{TS=v;tools()});
+[tcv,tct,ttb,tsc,tsim][TS]()}
+function tcv(){const U=Object.keys(UC[UK]),o=U.map(u=>'<option>'+u+'</option>').join('');
+$('tb').innerHTML='<div class="card glass"><div class="row fw" id="uk"></div><div class="fld"><label for="uv">Значение</label><input id="uv" inputmode="decimal" value="1" autocomplete="off"></div><div class="fld"><label for="uf">Из</label><select id="uf">'+o+'</select></div><div class="fld"><label for="ut">В</label><select id="ut">'+o+'</select></div><div class="res" id="ur"></div></div>';
+chips($('uk'),Object.keys(UC).map(k=>[k,k]),UK,v=>{UK=v;tcv()});
+$('ut').selectedIndex=1;['uv','uf','ut'].forEach(i=>$(i).oninput=$(i).onchange=cvr);cvr()}
+function cvr(){const x=+$('uv').value.replace(',','.'),a=$('uf').value,b=$('ut').value,r=$('ur');
+if(!$('uv').value.trim()||isNaN(x)){r.textContent='Введите число.';return}
+const k=UK==='Температура'?TC[b][1](TC[a][0](x)):x*UC[UK][a]/UC[UK][b];
+r.innerHTML='<b>'+fmt(k)+' '+b+'</b>'}
+function tct(){$('tb').innerHTML='<section class="card glass"><h3>Физические константы</h3>'+TK.map(([n,s,v])=>'<div class="f"><div class="n">'+n+'</div><div class="m">'+s+' = '+v+'</div></div>').join('')+'</section>'}
+function ttb(){$('tb').innerHTML=TT.map(([h,r])=>'<section class="card glass"><h3>'+h+'</h3>'+r.map(([a,b])=>'<div class="f"><div class="n">'+a+'</div><div class="m">'+b+'</div></div>').join('')+'</section>').join('')}
+function ev(s){s=s.toLowerCase().split(',').join('.').split(' ').join('').split('×').join('*').split('·').join('*').split('−').join('-').split('^').join('**');
+if(!/^[0-9a-z+*/().-]*$/.test(s)||/[a-z]/.test(s.replace(/pi|sqrt|sin|cos|tg|ln|lg|abs|e(?=[+-]?[0-9])/g,'')))throw 0;
+const r=Math.PI/180;return new Function('pi','sqrt','sin','cos','tg','ln','lg','abs','return '+s)(Math.PI,Math.sqrt,x=>Math.sin(x*r),x=>Math.cos(x*r),x=>Math.tan(x*r),Math.log,Math.log10,Math.abs)}
+function tsc(){$('tb').innerHTML='<div class="card glass"><div class="fld" style="grid-template-columns:1fr"><input id="ex" placeholder="Например: 2*9,8*sqrt(3)" autocomplete="off"></div><div class="row fw ib" id="ib"></div><div class="res" id="er">Введите выражение.</div><p class="d">Углы в градусах. Степень: ^. Число 3·10⁸ вводите как 3e8. Доступны sqrt, sin, cos, tg, ln, lg, abs, pi.</p></div>';
+$('ib').innerHTML=[['√','sqrt('],['sin','sin('],['cos','cos('],['tg','tg('],['π','pi'],['xʸ','^'],['(','('],[')',')']].map(([a,t])=>'<button class="chip" data-t="'+t+'">'+a+'</button>').join('');
+$('ib').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('ex').value+=b.dataset.t;$('ex').focus();run()});$('ex').oninput=run}
+function run(){const s=$('ex').value.trim(),r=$('er');if(!s){r.textContent='Введите выражение.';return}
+try{const v=ev(s);r.innerHTML=isFinite(v)?'<b>= '+fmt(v)+'</b>':'Результат не определён.'}catch(e){r.textContent='Не удалось вычислить. Проверьте скобки и знаки.'}}
+const cm=x=>String(+(+x).toPrecision(6)).replace('.',',');
+function mb(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const PT={
+7:[
+['Механическое движение',r=>{const v=r(2,20),t=r(2,15);return[`Тело движется равномерно со скоростью ${v} м/с. Какой путь оно пройдёт за ${t} с?`,v*t,'м',`s = vt = ${v}·${t} = ${v*t} м`]}],
+['Плотность',r=>{const d=[800,1000,2700,7800,8900][r(0,4)],V=r(1,5);return[`Найдите массу тела объёмом ${V} м³ из вещества плотностью ${d} кг/м³.`,d*V,'кг',`m = ρV = ${d}·${V} = ${d*V} кг`]}],
+['Плотность',r=>{const d=[800,1000,2700,7800][r(0,3)],V=r(2,9);return[`Тело массой ${d*V} кг имеет объём ${V} м³. Найдите плотность.`,d,'кг/м³',`ρ = m / V = ${d*V} / ${V} = ${d} кг/м³`]}],
+['Давление',r=>{const p=r(2,9)*100,S=[2,4,5][r(0,2)];return[`Сила ${p*S} Н действует перпендикулярно поверхности площадью ${S} м². Найдите давление.`,p,'Па',`p = F / S = ${p*S} / ${S} = ${p} Па`]}],
+['Давление',r=>{const h=r(2,30);return[`Найдите давление воды на глубине ${h} м (ρ = 1000 кг/м³, g = 10 м/с²).`,1e4*h,'Па',`p = ρgh = 1000·10·${h} = ${1e4*h} Па`]}],
+['Работа и мощность',r=>{const F=r(5,50),s=r(2,20);return[`Сила ${F} Н перемещает тело на ${s} м вдоль направления силы. Найдите работу.`,F*s,'Дж',`A = Fs = ${F}·${s} = ${F*s} Дж`]}],
+['Работа и мощность',r=>{const N=r(2,20)*10,t=r(2,10);return[`Двигатель выполнил работу ${N*t} Дж за ${t} с. Какова мощность?`,N,'Вт',`N = A / t = ${N*t} / ${t} = ${N} Вт`]}],
+['Сила Архимеда',r=>{const V=r(1,5)/10;return[`Тело объёмом ${cm(V)} м³ полностью погружено в воду (ρ = 1000 кг/м³, g = 10 м/с²). Найдите силу Архимеда.`,1e4*V,'Н',`F = ρgV = 1000·10·${cm(V)} = ${cm(1e4*V)} Н`]}]],
+8:[
+['Тепловые явления',r=>{const m=r(1,5),d=r(10,50);return[`Сколько теплоты нужно, чтобы нагреть ${m} кг воды на ${d} °C? (c = 4200 Дж/(кг·°C))`,4200*m*d,'Дж',`Q = cmΔt = 4200·${m}·${d} = ${4200*m*d} Дж`]}],
+['Тепловые явления',r=>{const m=r(1,5);return[`Сколько энергии выделится при полном сгорании ${m} кг топлива с удельной теплотой сгорания 30 МДж/кг?`,30*m,'МДж',`Q = qm = 30·${m} = ${30*m} МДж`]}],
+['Тепловые явления',r=>{const m=r(1,5);return[`Сколько энергии нужно, чтобы расплавить ${m} кг льда при 0 °C? (λ = 330 кДж/кг)`,330*m,'кДж',`Q = λm = 330·${m} = ${330*m} кДж`]}],
+['Электрический ток',r=>{const R=r(2,20),I=r(1,6);return[`Напряжение ${I*R} В, сопротивление ${R} Ом. Найдите силу тока.`,I,'А',`I = U / R = ${I*R} / ${R} = ${I} А`]}],
+['Электрический ток',r=>{const a=r(1,9),b=r(1,9),c=r(1,9);return[`Три резистора ${a}, ${b} и ${c} Ом соединены последовательно. Найдите общее сопротивление.`,a+b+c,'Ом',`R = R₁ + R₂ + R₃ = ${a+b+c} Ом`]}],
+['Электрический ток',r=>{const a=r(2,10)*2;return[`Два одинаковых резистора по ${a} Ом соединены параллельно. Найдите общее сопротивление.`,a/2,'Ом',`При параллельном соединении одинаковых резисторов R = ${a} / 2 = ${a/2} Ом`]}],
+['Электрический ток',r=>{const I=r(1,5),R=r(2,10),t=r(2,10);return[`По проводнику сопротивлением ${R} Ом течёт ток ${I} А в течение ${t} с. Сколько теплоты выделится?`,I*I*R*t,'Дж',`Q = I²Rt = ${I}²·${R}·${t} = ${I*I*R*t} Дж`]}],
+['Оптика',r=>{const a=r(10,60);return[`Угол падения луча на зеркало ${a}°. Каков угол между падающим и отражённым лучами?`,2*a,'°',`Угол отражения равен углу падения, поэтому угол между лучами 2·${a} = ${2*a}°`]}],
+['Оптика',r=>{const F=[10,20,25,40,50][r(0,4)];return[`Фокусное расстояние линзы ${F} см. Найдите её оптическую силу.`,100/F,'дптр',`D = 1 / F = 1 / ${F/100} м = ${cm(100/F)} дптр`]}]],
+9:[
+['Кинематика',r=>{const v=r(0,10),a=r(1,4),t=r(2,8);return[`Начальная скорость ${v} м/с, ускорение ${a} м/с². Какова скорость через ${t} с?`,v+a*t,'м/с',`v = v₀ + at = ${v} + ${a}·${t} = ${v+a*t} м/с`]}],
+['Кинематика',r=>{const a=r(1,3)*2,t=r(2,8);return[`Тело начинает движение из покоя с ускорением ${a} м/с². Какой путь оно пройдёт за ${t} с?`,a*t*t/2,'м',`s = at² / 2 = ${a}·${t}² / 2 = ${a*t*t/2} м`]}],
+['Динамика',r=>{const m=r(1,10),a=r(1,9);return[`Масса тела ${m} кг, ускорение ${a} м/с². Найдите равнодействующую силу.`,m*a,'Н',`F = ma = ${m}·${a} = ${m*a} Н`]}],
+['Динамика',r=>{const m=r(40,80),a=r(1,3);return[`Человек массой ${m} кг едет в лифте, разгоняясь вверх с ускорением ${a} м/с². Найдите его вес (g = 10 м/с²).`,m*(10+a),'Н',`P = m(g + a) = ${m}·${10+a} = ${m*(10+a)} Н`]}],
+['Динамика',r=>{const k=r(1,9)*100,x=r(1,9);return[`Жёсткость пружины ${k} Н/м. Найдите силу упругости при растяжении на ${x} см.`,k*x/100,'Н',`F = kx = ${k}·${x/100} = ${k*x/100} Н`]}],
+['Импульс и энергия',r=>{const v=r(1,10)*2;return[`Тело, движущееся со скоростью ${v} м/с, сталкивается с неподвижным телом такой же массы и слипается с ним. Найдите общую скорость.`,v/2,'м/с',`mv = 2m·u, откуда u = v / 2 = ${v/2} м/с`]}],
+['Импульс и энергия',r=>{const m=r(1,5)*2,v=r(2,10);return[`Найдите кинетическую энергию тела массой ${m} кг, движущегося со скоростью ${v} м/с.`,m*v*v/2,'Дж',`E = mv² / 2 = ${m}·${v}² / 2 = ${m*v*v/2} Дж`]}],
+['Импульс и энергия',r=>{const m=r(1,10),h=r(2,20);return[`Найдите потенциальную энергию тела массой ${m} кг на высоте ${h} м (g = 10 м/с²).`,10*m*h,'Дж',`E = mgh = ${m}·10·${h} = ${10*m*h} Дж`]}],
+['Колебания',r=>{const N=r(10,30),T=[.5,1,2][r(0,2)];return[`За ${cm(N*T)} с маятник совершил ${N} колебаний. Найдите период колебаний.`,T,'с',`T = t / N = ${cm(N*T)} / ${N} = ${cm(T)} с`]}]],
+10:[
+['Молекулярная физика',r=>{const M=[2,4,18,32,44][r(0,4)],n=r(2,10);return[`Найдите количество вещества в ${M*n} г газа с молярной массой ${M} г/моль.`,n,'моль',`ν = m / M = ${M*n} / ${M} = ${n} моль`]}],
+['Газовые законы',r=>{const p=r(1,5)*100,V2=r(1,5),k=r(2,4);return[`Газ при постоянной температуре сжали с ${k*V2} л до ${V2} л. Начальное давление ${p} кПа. Найдите конечное давление.`,p*k,'кПа',`p₁V₁ = p₂V₂, откуда p₂ = ${p}·${k*V2} / ${V2} = ${p*k} кПа`]}],
+['Газовые законы',r=>{const T=r(2,6)*100,V=r(1,5),k=r(2,3);return[`Газ объёмом ${V} л при ${T} К нагрели при постоянном давлении до ${k*T} К. Каков конечный объём?`,V*k,'л',`V₁ / T₁ = V₂ / T₂, откуда V₂ = ${V}·${k*T} / ${T} = ${V*k} л`]}],
+['Термодинамика',r=>{const Q=r(2,9)*100,A=r(1,5)*100;return[`Газу передали ${Q} Дж теплоты, и внешние силы совершили над ним работу ${A} Дж. Найдите изменение внутренней энергии.`,Q+A,'Дж',`ΔU = Q + A = ${Q} + ${A} = ${Q+A} Дж`]}],
+['Термодинамика',r=>{const T=r(2,8)*100;return[`Температура нагревателя 1000 К, холодильника ${T} К. Найдите КПД идеальной тепловой машины.`,100-T/10,'%',`η = (T₁ − T₂) / T₁ = (1000 − ${T}) / 1000 = ${100-T/10}%`]}],
+['Электростатика',r=>{const a=r(1,5),b=r(1,5),d=[1,3][r(0,1)];return[`Два точечных заряда ${a} мкКл и ${b} мкКл находятся на расстоянии ${d} м. Найдите силу взаимодействия в мН (k = 9·10⁹ Н·м²/Кл²).`,9*a*b/(d*d),'мН',`F = kq₁q₂ / r² = 9·${a}·${b} / ${d*d} = ${cm(9*a*b/(d*d))} мН`]}],
+['Электростатика',r=>{const E=r(2,9)*100,q=r(1,5);return[`На заряд ${q} мкКл в электрическом поле действует сила ${E*q} мкН. Найдите напряжённость поля.`,E,'В/м',`E = F / q = ${E*q} / ${q} = ${E} В/м`]}],
+['Постоянный ток',r=>{const I=r(1,5),R=r(2,9),q=r(1,2);return[`ЭДС источника ${I*(R+q)} В, его внутреннее сопротивление ${q} Ом, внешнее ${R} Ом. Найдите силу тока.`,I,'А',`I = ε / (R + r) = ${I*(R+q)} / ${R+q} = ${I} А`]}]],
+11:[
+['Магнетизм',r=>{const B=r(1,9),I=r(1,9),l=r(1,5);return[`Проводник длиной ${l} м с током ${I} А перпендикулярен полю индукцией ${B} мТл. Найдите силу Ампера в мН.`,B*I*l,'мН',`F = BIl = ${B}·${I}·${l} = ${B*I*l} мН`]}],
+['Электромагнитная индукция',r=>{const e=r(2,9),t=r(2,5);return[`Магнитный поток через контур равномерно изменился на ${e*t} Вб за ${t} с. Найдите ЭДС индукции.`,e,'В',`ε = ΔΦ / Δt = ${e*t} / ${t} = ${e} В`]}],
+['Электромагнитная индукция',r=>{const L=r(1,5)*2,I=r(1,6);return[`Индуктивность катушки ${L} Гн, сила тока ${I} А. Найдите энергию магнитного поля.`,L*I*I/2,'Дж',`W = LI² / 2 = ${L}·${I}² / 2 = ${L*I*I/2} Дж`]}],
+['Электромагнитная индукция',r=>{const n=r(2,20);return[`Первичная обмотка трансформатора содержит 1100 витков, напряжение на ней 220 В. Во вторичной обмотке ${5*n} витков. Найдите напряжение на ней.`,n,'В',`U₂ = U₁N₂ / N₁ = 220·${5*n} / 1100 = ${n} В`]}],
+['Колебания',r=>{const T=r(1,9),k=r(2,3);return[`Период колебаний контура ${T} мс. Индуктивность катушки увеличили в ${k*k} раз. Найдите новый период.`,T*k,'мс',`T пропорционален √L, поэтому T₂ = ${T}·√${k*k} = ${T*k} мс`]}],
+['Оптика',r=>{const n=[1.5,2,3][r(0,2)];return[`Скорость света в среде ${cm(3/n)}·10⁸ м/с. Найдите показатель преломления (c = 3·10⁸ м/с).`,n,'',`n = c / v = 3 / ${cm(3/n)} = ${cm(n)}`]}],
+['Оптика',r=>{const L=r(4,7)*100,k=r(1,3);return[`Дифракционная решётка даёт максимум порядка ${k} для света с λ = ${L} нм под углом 30°. Найдите период решётки в мкм.`,2*k*L/1000,'мкм',`d = kλ / sinφ = ${k}·${L} / 0,5 = ${2*k*L} нм = ${2*k*L/1000} мкм`]}],
+['Квантовая физика',r=>{const h=r(4,9),A=r(1,3);return[`Энергия фотона ${h} эВ, работа выхода ${A} эВ. Найдите максимальную кинетическую энергию фотоэлектронов.`,h-A,'эВ',`Eк = hν − A = ${h} − ${A} = ${h-A} эВ`]}],
+['Ядерная физика',r=>{const k=r(1,4),N=r(1,9);return[`Образец содержит ${N*2**k} радиоактивных ядер. Сколько ядер останется через время t = ${k}T, где T — период полураспада?`,N,'',`N = N₀ / 2^${k} = ${N*2**k} / ${2**k} = ${N}`]}]]};
+let PG=7,PS='',PI=0;
+const SVD=()=>{try{return JSON.parse(localStorage.getItem('sv')||'{}')}catch(e){return{}}};
+function mkP(g,i){const A=PT[g],t=A[Math.floor(i*A.length/100)],rn=mb(g*7919+i*104729),p=t[1]((a,b)=>a+Math.floor(rn()*(b-a+1)));return{i,s:t[0],q:p[0],a:p[1],u:p[2],sol:p[3]}}
+function prob(){const L=Array.from({length:100},(_,i)=>mkP(PG,i)),F=L.filter(x=>!PS||x.s===PS),subs=[...new Set(L.map(x=>x.s))];
+if(PI>=F.length)PI=0;const p=F[PI],sv=SVD(),cnt=()=>'Решено '+L.filter(x=>SVD()[PG+'-'+x.i]).length+' из 100. Всего по всем классам: '+Object.keys(SVD()).length+' из 500';
+$('prob').innerHTML='<div class="card glass"><div class="row fw" id="pg"></div><div class="row fw" id="ps"></div><p class="d" id="pcn" style="margin:8px 0 6px">'+cnt()+'</p><button class="go gh" id="exm">Контрольная: 10 задач, 15 минут</button></div><div class="card glass"><h3>Задача '+(PI+1)+' из '+F.length+', '+p.s+(sv[PG+'-'+p.i]?', решена':'')+'</h3><p class="pq">'+p.q+'</p><div class="pa"><input id="pin" inputmode="decimal" placeholder="Ответ" autocomplete="off"><span>'+p.u+'</span></div><div class="btns"><button class="go" id="pc">Проверить</button><button class="go gh" id="ph">Подсказка</button><button class="go gh" id="pv">Решение</button><button class="go gh" id="pp">Назад</button><button class="go gh" id="pn2">Дальше</button></div><div class="res" id="pr" hidden></div></div>';
+chips($('pg'),[7,8,9,10,11].map(g=>[g+' класс',g]),PG,v=>{PG=v;PS='';PI=0;prob()});
+chips($('ps'),[['Все подразделы',''],...subs.map(s=>[s,s])],PS,v=>{PS=v;PI=0;prob()});
+const out=h=>{$('pr').hidden=false;$('pr').innerHTML=h};
+$('pc').onclick=()=>{const raw=$('pin').value.trim(),x=+raw.replace(',','.');if(!raw||isNaN(x)){out('Введите числовой ответ.');return}
+const ok=Math.abs(x-p.a)<=Math.max(Math.abs(p.a)*.01,1e-9);
+if(ok){const s=SVD();s[PG+'-'+p.i]=1;try{localStorage.setItem('sv',JSON.stringify(s))}catch(e){}$('pcn').textContent=cnt()}
+out(ok?'<b>Верно.</b> '+p.sol:'Пока неверно. Проверьте формулу и единицы ('+p.u+'), затем попробуйте ещё раз.')};
+$('ph').onclick=()=>out('Подсказка: '+p.sol.split(' = ').slice(0,2).join(' = '));$('exm').onclick=exam;$('pv').onclick=()=>out('<b>Ответ: '+cm(p.a)+' '+p.u+'</b><br>'+p.sol);
+$('pp').onclick=()=>{PI=(PI+F.length-1)%F.length;prob()};$('pn2').onclick=()=>{PI=(PI+1)%F.length;prob()};
+$('pin').onkeydown=e=>{if(e.key==='Enter')$('pc').click()}}
+function exam(){const rn=mb(Date.now()&0xffff),pk=[];while(pk.length<10){const i=Math.floor(rn()*100);if(!pk.includes(i))pk.push(i)}
+const L=pk.map(i=>mkP(PG,i));let left=900;
+$('prob').innerHTML='<div class="card glass"><h3>Контрольная, '+PG+' класс. Осталось <b id="tm">15:00</b></h3>'+L.map((p,k)=>'<p class="pq">'+(k+1)+'. '+p.q+'</p><div class="pa"><input id="e'+k+'" inputmode="decimal" autocomplete="off" placeholder="Ответ"><span>'+p.u+'</span></div>').join('')+'<div class="btns"><button class="go" id="ef">Завершить</button></div><div class="res" id="er2" hidden></div></div>';
+const fin=()=>{clearInterval(iv);let ok=0;L.forEach((p,k)=>{const w=$('e'+k).value.trim(),x=+w.replace(',','.');if(w&&Math.abs(x-p.a)<=Math.max(Math.abs(p.a)*.01,1e-9))ok++});const e=$('er2');e.hidden=false;
+e.innerHTML='<b>Результат: '+ok+' из 10, оценка '+(ok>=9?5:ok>=7?4:ok>=5?3:2)+'</b><br>'+L.map((p,k)=>(k+1)+'. '+cm(p.a)+' '+p.u).join('<br>')+'<div class="btns"><button class="go gh" id="eb">Назад к задачам</button></div>';$('eb').onclick=prob;$('ef').disabled=true};
+const iv=setInterval(()=>{left--;if(!$('tm')){clearInterval(iv);return}$('tm').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if(left<=0)fin()},1000);$('ef').onclick=fin}
+function tsim(){$('tb').innerHTML='<div class="card glass"><h3>Бросок под углом к горизонту (g = 10 м/с², без сопротивления воздуха)</h3><div class="fld"><label for="sv0">Скорость v₀, м/с</label><input id="sv0" value="20" inputmode="decimal"></div><div class="fld"><label for="sa">Угол α, °</label><input id="sa" value="45" inputmode="decimal"></div><canvas id="cv" width="640" height="260" style="width:100%;border-radius:16px;background:var(--hl)"></canvas><div class="res" id="sr"></div></div>';
+['sv0','sa'].forEach(i=>$(i).oninput=sim);sim()}
+function sim(){const v=+$('sv0').value.replace(',','.'),a=+$('sa').value.replace(',','.')*Math.PI/180,c=$('cv').getContext('2d');
+if(!(v>0)||!(a>0)||a>=Math.PI/2){$('sr').textContent='Введите скорость больше 0 и угол от 0 до 90°.';return}
+const T=2*v*Math.sin(a)/10,L=v*Math.cos(a)*T,H=(v*Math.sin(a))**2/20,sc=Math.min(600/L,200/H);
+c.clearRect(0,0,640,260);c.strokeStyle=getComputedStyle(R).getPropertyValue('--fg').trim()||'#000';c.lineWidth=2;c.beginPath();
+for(let i=0;i<=60;i++){const t=T*i/60,x=20+v*Math.cos(a)*t*sc,y=240-(v*Math.sin(a)*t-5*t*t)*sc;i?c.lineTo(x,y):c.moveTo(x,y)}c.stroke();
+$('sr').innerHTML='Время полёта: <b>'+fmt(T)+' с</b><br>Дальность: <b>'+fmt(L)+' м</b><br>Максимальная высота: <b>'+fmt(H)+' м</b>'}
+function tab(t){chips($('tabs'),[['Формулы','f'],['Калькулятор','c'],['Тесты','q'],['Инструменты','t'],['Задачи','p']],t,tab);
+$('bar').hidden=$('out').hidden=t!=='f';$('calc').hidden=t!=='c';$('quiz').hidden=t!=='q';$('tools').hidden=t!=='t';$('prob').hidden=t!=='p';
+if(t==='f')draw();if(t==='c')calc();if(t==='q')quiz(true);if(t==='t')tools();if(t==='p')prob()}
+const DS={z:1,dn:'normal',defaultGrade:0,skin:'violet',bg:'aurora',accent:'#6d5dfc',layout:'normal',corners:'soft'};
+let S={...DS};try{Object.assign(S,JSON.parse(localStorage.getItem('st')||'{}'))}catch(e){}
+function ap(){R.style.setProperty('--z',S.z||1);R.dataset.dn=S.dn||'normal';R.dataset.skin=S.skin||'violet';R.dataset.bg=S.bg||'aurora';R.dataset.layout=S.layout||'normal';R.dataset.corners=S.corners||'soft';R.style.setProperty('--accent',S.accent||'#6d5dfc');R.style.setProperty('--act',S.accent||'#6d5dfc');try{localStorage.setItem('st',JSON.stringify(S))}catch(e){}}
+function refreshProgress(){
+ const solved=Object.keys(SVD()).length, fav=Object.keys(FV()).length;
+ $('progressSummary').textContent=solved+' задач · '+fav+' формул';
+}
+function pn(){
+ $('fontSize').value=Math.round((S.z||1)*100);$('fontSizeValue').textContent=Math.round((S.z||1)*100)+'%';
+ $('defaultGrade').value=String(S.defaultGrade??0);$('backgroundStyle').value=S.bg||'aurora';$('accentColor').value=S.accent||'#6d5dfc';$('layoutStyle').value=S.layout||'normal';$('cornerStyle').value=S.corners||'soft';renderPresets();
+ chips($('sdn'),[['Обычная','normal'],['Компактная','compact']],S.dn||'normal',v=>{S.dn=v;ap();pn()});
+ th2();refreshProgress();
+}
+
+const PRESETS=[
+ {id:'violet',name:'Cosmic Violet',desc:'Современный космос',sw:'#6d5dfc',skin:'violet',bg:'aurora',accent:'#6d5dfc',corners:'round'},
+ {id:'aurora',name:'Aurora',desc:'Холодное сияние',sw:'linear-gradient(135deg,#65d6c5,#5b4ab3)',skin:'aurora',bg:'aurora',accent:'#65d6c5',corners:'round'},
+ {id:'sunset',name:'Sunset',desc:'Тёплый закат',sw:'linear-gradient(135deg,#ff765e,#f7c86d)',skin:'sunset',bg:'gradient',accent:'#e65d49',corners:'round'},
+ {id:'forest',name:'Forest',desc:'Природные оттенки',sw:'linear-gradient(135deg,#75b98a,#9b9b4c)',skin:'forest',bg:'waves',accent:'#75b98a',corners:'soft'},
+ {id:'cyber',name:'Cyberpunk',desc:'Неон и контраст',sw:'linear-gradient(135deg,#ff4bd8,#63e8ff)',skin:'cyber',bg:'stars',accent:'#ff4bd8',corners:'sharp'},
+ {id:'paper',name:'Notebook',desc:'Бумага и чернила',sw:'linear-gradient(135deg,#f4ecd9,#a06c37)',skin:'paper',bg:'blueprint',accent:'#a06c37',corners:'sharp'},
+ {id:'mono',name:'Monochrome',desc:'Строгий минимализм',sw:'linear-gradient(135deg,#17191e,#858b99)',skin:'mono',bg:'grid',accent:'#b5bbc7',corners:'soft'},
+ {id:'ocean',name:'Ocean',desc:'Чистый голубой',sw:'linear-gradient(135deg,#3f9fff,#80e0d1)',skin:'ocean',bg:'waves',accent:'#167bd1',corners:'round'},
+ {id:'volcano',name:'Volcano',desc:'Тёмный огонь',sw:'linear-gradient(135deg,#ff9b43,#a43f24)',skin:'volcano',bg:'gradient',accent:'#ff9b43',corners:'sharp'}
+];
+function applyPreset(id){const p=PRESETS.find(x=>x.id===id);if(!p)return;S.skin=p.skin||'violet';S.bg=p.bg;S.accent=p.accent;S.corners=p.corners;ap();pn();}
+function renderPresets(){const el=$('presetGrid');if(!el)return;el.innerHTML=PRESETS.map(p=>`<button class="preset" type="button" data-preset="${p.id}" aria-pressed="${(S.skin||'')===p.skin && S.bg===p.bg && S.accent===p.accent}"><i style="--swatch:${p.sw}"></i><span>${p.name}<small>${p.desc}</small></span></button>`).join('');el.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>applyPreset(b.dataset.preset));}
+$('backgroundStyle').onchange=e=>{S.bg=e.target.value;ap();renderPresets()};$('accentColor').oninput=e=>{S.accent=e.target.value;ap();renderPresets()};$('layoutStyle').onchange=e=>{S.layout=e.target.value;ap()};$('cornerStyle').onchange=e=>{S.corners=e.target.value;ap()};
+
+function th2(){chips($('sth'),[['Светлая','light'],['Тёмная','dark'],['Как на устройстве','auto']],T,v=>{T=v;setT(v);try{localStorage.setItem('th',v)}catch(e){}th2()})}
+const op=o=>{$('ov').hidden=!o;if(o){pn();$('px').focus()}else $('sb').focus()};
+$('sb').onclick=()=>op(1);$('px').onclick=()=>op(0);$('ov').onclick=e=>{if(e.target===$('ov'))op(0)};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ov').hidden)op(0)});
+$('fontSize').oninput=e=>{S.z=+e.target.value/100;$('fontSizeValue').textContent=e.target.value+'%';ap()};
+$('defaultGrade').onchange=e=>{S.defaultGrade=+e.target.value;G=S.defaultGrade;try{localStorage.setItem('st',JSON.stringify(S))}catch(e){}draw()};
+$('rs').onclick=()=>{S={...DS};G=0;ap();pn();draw()};
+$('clearProgress').onclick=()=>{if(!confirm('Удалить все отметки о решённых задачах? Избранные формулы сохранятся.'))return;try{localStorage.removeItem('sv')}catch(e){}refreshProgress();alert('Прогресс задач сброшен.')};
+$('exportData').onclick=()=>{const data={version:1,settings:S,theme:T,favorites:FV(),solved:SVD(),calcHistory};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='physics-hub-backup.json';a.click();URL.revokeObjectURL(url)};
+$('importData').onclick=()=>$('dataFile').click();
+$('dataFile').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{const d=JSON.parse(await file.text());if(!d||typeof d!=='object')throw Error('bad');if(d.settings&&typeof d.settings==='object')S={...DS,...d.settings};if(d.favorites&&typeof d.favorites==='object')localStorage.setItem('fv',JSON.stringify(d.favorites));if(d.solved&&typeof d.solved==='object')localStorage.setItem('sv',JSON.stringify(d.solved));if(Array.isArray(d.calcHistory)){calcHistory=d.calcHistory.slice(0,8);localStorage.setItem('calcHistory',JSON.stringify(calcHistory));}if(['light','dark','auto'].includes(d.theme)){T=d.theme;setT(T);localStorage.setItem('th',T)}G=Number.isInteger(S.defaultGrade)?S.defaultGrade:0;ap();pn();draw();alert('Резервная копия загружена.')}catch(err){alert('Не удалось загрузить файл. Выбери резервную копию Physics Hub.')}e.target.value=''};
+const FV=()=>{try{return JSON.parse(localStorage.getItem('fv')||'{}')}catch(e){return{}}};
+$('pt2').onclick=()=>{op(0);tab('f');setTimeout(print,150)};
+
+// Лёгкая canvas-лаборатория с псевдо-3D проекцией; работает офлайн и на телефоне.
+(function initScene(){const canvas=$('physicsScene');if(!canvas)return;const ctx=canvas.getContext('2d');let angle=0,drag=0,paused=false,last=0,obj='atom',speed=.75,w=640,h=220,dpr=1;
+function resize(){const r=canvas.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);w=Math.max(280,r.width);h=Math.max(160,r.height);canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+function project(x,y,z){const ca=Math.cos(angle+drag),sa=Math.sin(angle+drag),xx=x*ca-z*sa,zz=x*sa+z*ca;const k=260/(260+zz);return [w/2+xx*k,h*.52+y*k,k]}
+function line(a,b,color,width=1){ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()}
+function dot(p,r,color){const g=ctx.createRadialGradient(p[0]-r*.3,p[1]-r*.35,1,p[0],p[1],r*1.5);g.addColorStop(0,'#ffffff');g.addColorStop(.25,color);g.addColorStop(1,'#111827');ctx.beginPath();ctx.arc(p[0],p[1],r*p[2],0,Math.PI*2);ctx.fillStyle=g;ctx.fill()}
+function draw(t){if(!paused&&last)angle+=(t-last)*.00035*speed;last=t;ctx.clearRect(0,0,w,h);const accent=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#6d5dfc';const fg=getComputedStyle(document.documentElement).getPropertyValue('--fg').trim()||'#fff';const muted=getComputedStyle(document.documentElement).getPropertyValue('--mut').trim()||'#888';
+// ambient grid and subtle floor
+ctx.save();ctx.globalAlpha=.22;ctx.strokeStyle=muted;for(let x=0;x<w;x+=34){ctx.beginPath();ctx.moveTo(x,h*.75);ctx.lineTo(w/2+(x-w/2)*.25,h);ctx.stroke()}ctx.restore();
+if(obj==='atom'||obj==='planet'){
+ const rad=obj==='atom'?64:72;for(let j=0;j<3;j++){ctx.beginPath();for(let i=0;i<=120;i++){const a=i/120*Math.PI*2;let x=Math.cos(a)*rad,y=Math.sin(a)*rad*.38,z=Math.sin(a)*rad*.92; if(j===1){const q=x;x=y;y=q*.8;z*=.5}if(j===2){const q=y;y=z*.7;z=q}const p=project(x,y,z);i?ctx.lineTo(...p):ctx.moveTo(...p)}ctx.strokeStyle=accent;ctx.globalAlpha=.6;ctx.lineWidth=1.5;ctx.stroke();ctx.globalAlpha=1}
+ dot(project(0,0,0),obj==='atom'?17:24,obj==='atom'?'#ff8b67':'#4da9ff');for(let j=0;j<3;j++){const a=angle*2+j*2.094;const p=project(Math.cos(a)*rad,Math.sin(a)*rad*.38,Math.sin(a)*rad*.92);dot(p,7,j===0?'#62d7ff':j===1?'#ffca65':'#c78cff')}
+ }else if(obj==='pendulum'){
+ const top=project(0,-62,0),bob=project(Math.sin(angle*2)*76,40+Math.cos(angle*2)*8,0);line(top,bob,muted,2);dot(top,5,accent);dot(bob,17,'#ffb45c');ctx.beginPath();ctx.arc(w/2,h*.2,76,-Math.PI/2-.65,-Math.PI/2+.65);ctx.strokeStyle=accent;ctx.globalAlpha=.3;ctx.stroke();ctx.globalAlpha=1;
+ }else if(obj==='wave'){
+ for(let z=-55;z<=55;z+=18){ctx.beginPath();for(let i=0;i<=100;i++){const x=(i/100-.5)*w*.72,y=Math.sin(i/100*Math.PI*5-angle*3+z*.03)*25;const p=project(x,y,z);i?ctx.lineTo(...p):ctx.moveTo(...p)}ctx.strokeStyle=accent;ctx.globalAlpha=.8-z/300;ctx.lineWidth=2;ctx.stroke()}ctx.globalAlpha=1;
+ }else{
+ for(let ring=0;ring<4;ring++){ctx.beginPath();for(let i=0;i<=100;i++){const a=i/100*Math.PI*2,x=Math.cos(a)*(30+ring*17),z=Math.sin(a)*(30+ring*17),y=Math.sin(a*2+angle*2)*14;const p=project(x,y,z);i?ctx.lineTo(...p):ctx.moveTo(...p)}ctx.strokeStyle=accent;ctx.globalAlpha=.25+ring*.15;ctx.stroke()}ctx.globalAlpha=1;dot(project(0,0,0),13,'#6cb8ff')}
+ ctx.fillStyle=muted;ctx.font='12px system-ui';ctx.fillText(obj==='atom'?'ЭЛЕКТРОННЫЕ ОРБИТАЛИ':obj==='planet'?'ОРБИТАЛЬНОЕ ДВИЖЕНИЕ':obj==='pendulum'?'МАТЕМАТИЧЕСКИЙ МАЯТНИК':obj==='wave'?'РАСПРОСТРАНЕНИЕ ВОЛНЫ':'ЛИНИИ МАГНИТНОГО ПОЛЯ',16,h-12);
+ requestAnimationFrame(draw)}
+new ResizeObserver(resize).observe(canvas);resize();requestAnimationFrame(draw);
+$('sceneObject').onchange=e=>{obj=e.target.value};$('sceneSpeed').oninput=e=>{speed=+e.target.value/100};$('scenePause').onclick=()=>{paused=!paused;$('scenePause').textContent=paused?'▶ Продолжить':'Ⅱ Пауза'};
+let down=false,start=0;canvas.addEventListener('pointerdown',e=>{down=true;start=e.clientX;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(down){drag+=(e.clientX-start)*.008;start=e.clientX}});canvas.addEventListener('pointerup',()=>down=false);canvas.addEventListener('pointercancel',()=>down=false);
+})();
+
+ap();
+G=Number.isInteger(S.defaultGrade)?S.defaultGrade:0;
+pn();
+tab('f');
+</script>
+</body>
+</html>
